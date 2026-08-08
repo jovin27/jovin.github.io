@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JovinRaj J | Bioinformatics Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        /* =====================================================
+           GLOBAL SETTINGS
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg: #07111f;
+            --bg2: #0b1b2d;
+            --card: rgba(18, 36, 57, 0.68);
+            --border: rgba(255, 255, 255, 0.10);
+
+            --text: #f4f7fb;
+            --muted: #a8b5c5;
+
+            --accent: #38bdf8;
+            --accent2: #8b5cf6;
+
+            --success: #22c55e;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at 10% 10%,
+                    rgba(56, 189, 248, 0.12),
+                    transparent 25%
+                ),
+                radial-gradient(
+                    circle at 90% 20%,
+                    rgba(139, 92, 246, 0.12),
+                    transparent 25%
+                ),
+                var(--bg);
+
+            color: var(--text);
+
+            line-height: 1.7;
+
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        section {
+            padding: 100px 8%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+
+        /* =====================================================
+           NAVIGATION
+        ===================================================== */
+
+        header {
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+
+            z-index: 1000;
+
+            backdrop-filter: blur(18px);
+
+            background: rgba(7, 17, 31, 0.75);
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            max-width: 1200px;
+
+            margin: auto;
+
+            padding: 18px 8%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+        }
+
+        .logo {
+            font-family: "Space Grotesk", sans-serif;
+
+            font-size: 24px;
+
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+
+            gap: 28px;
+
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+
+        /* =====================================================
+           HERO SECTION
+        ===================================================== */
+
+        .hero {
+            min-height: 100vh;
+
+            display: flex;
+
+            align-items: center;
+
+            padding-top: 120px;
+        }
+
+        .hero .container {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 70px;
+
+            width: 100%;
+        }
+
+        .hero-content {
+            max-width: 720px;
+
+            flex: 1;
+        }
+
+        .badge {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 8px 14px;
+
+            border: 1px solid var(--border);
+
+            background: rgba(255,255,255,0.04);
+
+            border-radius: 50px;
+
+            color: var(--accent);
+
+            font-size: 13px;
+
+            margin-bottom: 25px;
+        }
+
+        .badge::before {
+            content: "";
+
+            width: 8px;
+            height: 8px;
+
+            background: var(--success);
+
+            border-radius: 50%;
+
+            box-shadow: 0 0 12px var(--success);
+        }
+
+        .hero h1 {
+            font-family: "Space Grotesk", sans-serif;
+
+            font-size: clamp(48px, 8vw, 88px);
+
+            line-height: 1;
+
+            margin-bottom: 20px;
+        }
+
+        .gradient-text {
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--accent),
+                    var(--accent2)
+                );
+
+            -webkit-background-clip: text;
+
+            color: transparent;
+        }
+
+        .hero h2 {
+            font-size: clamp(20px, 3vw, 30px);
+
+            color: var(--muted);
+
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            max-width: 650px;
+
+            color: var(--muted);
+
+            font-size: 17px;
+
+            margin-bottom: 30px;
+        }
+
+
+        /* =====================================================
+           HERO BUTTONS
+        ===================================================== */
+
+        .hero-buttons {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 15px;
+        }
+
+        .btn {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            padding: 13px 20px;
+
+            border-radius: 10px;
+
+            font-weight: 600;
+
+            font-size: 14px;
+
+            transition: 0.3s;
+
+            border: 1px solid var(--border);
+
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--accent),
+                    var(--accent2)
+                );
+
+            color: white;
+
+            border: none;
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.04);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 10px 30px rgba(56,189,248,0.15);
+        }
+
+
+        /* =====================================================
+           PROFILE PHOTO
+        ===================================================== */
+
+        .hero-image {
+            position: relative;
+
+            flex-shrink: 0;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+        }
+
+        /*
+           Glowing background behind the photo
+        */
+
+        .hero-image::before {
+            content: "";
+
+            position: absolute;
+
+            width: 390px;
+            height: 390px;
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(56,189,248,0.30),
+                    rgba(139,92,246,0.30)
+                );
+
+            filter: blur(30px);
+
+            z-index: 0;
+        }
+
+        /*
+           YOUR UPLOADED PHOTO
+        */
+
+        .hero-image img {
+            position: relative;
+
+            z-index: 1;
+
+            width: 340px;
+
+            height: 340px;
+
+            object-fit: cover;
+
+            border-radius: 50%;
+
+            border: 5px solid rgba(56,189,248,0.75);
+
+            background: white;
+
+            box-shadow:
+                0 0 25px rgba(56,189,248,0.30),
+                0 0 70px rgba(139,92,246,0.20);
+
+            animation:
+                profileFloat 4s ease-in-out infinite;
+        }
+
+        /*
+           Photo floating animation
+        */
+
+        @keyframes profileFloat {
+
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+
+        }
+
+
+        /* =====================================================
+           SECTION TITLES
+        ===================================================== */
+
+        .section-label {
+            color: var(--accent);
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-family: "Space Grotesk", sans-serif;
+
+            font-size: clamp(32px, 5vw, 50px);
+
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            color: var(--muted);
+
+            max-width: 700px;
+
+            margin-bottom: 45px;
+        }
+
+
+        /* =====================================================
+           ABOUT
+        ===================================================== */
+
+        .about-grid {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 50px;
+
+            align-items: center;
+        }
+
+        .about-text p {
+            color: var(--muted);
+
+            margin-bottom: 18px;
+        }
+
+        .info-card {
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            padding: 30px;
+
+            border-radius: 20px;
+
+            backdrop-filter: blur(15px);
+        }
+
+        .info-item {
+            display: flex;
+
+            gap: 15px;
+
+            margin-bottom: 22px;
+        }
+
+        .info-item i {
+            color: var(--accent);
+
+            font-size: 20px;
+
+            margin-top: 5px;
+        }
+
+        .info-item h4 {
+            font-size: 14px;
+
+            color: var(--muted);
+        }
+
+        .info-item p {
+            margin: 0;
+
+            color: white;
+        }
+
+
+        /* =====================================================
+           SKILLS
+        ===================================================== */
+
+        .skills-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 18px;
+        }
+
+        .skill {
+            padding: 25px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 16px;
+
+            background: var(--card);
+
+            transition: 0.3s;
+        }
+
+        .skill:hover {
+            transform: translateY(-7px);
+
+            border-color:
+                rgba(56,189,248,0.4);
+        }
+
+        .skill i {
+            font-size: 28px;
+
+            color: var(--accent);
+
+            margin-bottom: 15px;
+        }
+
+        .skill h3 {
+            margin-bottom: 5px;
+        }
+
+        .skill p {
+            color: var(--muted);
+
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+           PROJECTS
+        ===================================================== */
+
+        .projects-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 22px;
+        }
+
+        .project-card {
+            position: relative;
+
+            overflow: hidden;
+
+            padding: 30px;
+
+            min-height: 280px;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(18,36,57,0.85),
+                    rgba(10,25,42,0.55)
+                );
+
+            border: 1px solid var(--border);
+
+            transition: 0.4s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+
+            border-color:
+                rgba(56,189,248,0.35);
+        }
+
+        .project-number {
+            font-size: 13px;
+
+            color: var(--accent);
+
+            font-weight: 700;
+
+            margin-bottom: 25px;
+        }
+
+        .project-card h3 {
+            font-size: 22px;
+
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            color: var(--muted);
+
+            font-size: 14px;
+        }
+
+        .tags {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 8px;
+
+            margin-top: 20px;
+        }
+
+        .tag {
+            font-size: 11px;
+
+            padding: 5px 9px;
+
+            border-radius: 6px;
+
+            background:
+                rgba(56,189,248,0.08);
+
+            color: var(--accent);
+
+            border:
+                1px solid rgba(56,189,248,0.12);
+        }
+
+
+        /* =====================================================
+           EDUCATION
+        ===================================================== */
+
+        .timeline {
+            position: relative;
+
+            max-width: 850px;
+        }
+
+        .timeline::before {
+            content: "";
+
+            position: absolute;
+
+            left: 10px;
+
+            top: 0;
+
+            bottom: 0;
+
+            width: 2px;
+
+            background:
+                rgba(255,255,255,0.12);
+        }
+
+        .timeline-item {
+            position: relative;
+
+            padding-left: 45px;
+
+            margin-bottom: 45px;
+        }
+
+        .timeline-item::before {
+            content: "";
+
+            position: absolute;
+
+            left: 3px;
+
+            top: 7px;
+
+            width: 16px;
+            height: 16px;
+
+            border-radius: 50%;
+
+            background: var(--accent);
+
+            box-shadow:
+                0 0 20px
+                rgba(56,189,248,0.5);
+        }
+
+        .timeline-item h3 {
+            font-size: 20px;
+        }
+
+        .timeline-item span {
+            color: var(--accent);
+
+            font-size: 13px;
+        }
+
+        .timeline-item p {
+            color: var(--muted);
+
+            margin-top: 8px;
+        }
+
+
+        /* =====================================================
+           CERTIFICATES
+        ===================================================== */
+
+        .cert-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 25px;
+        }
+
+        .cert-card {
+            padding: 30px;
+
+            border-radius: 18px;
+
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            transition: 0.3s;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-5px);
+
+            border-color:
+                rgba(139,92,246,0.4);
+        }
+
+        .cert-icon {
+            width: 55px;
+
+            height: 55px;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 14px;
+
+            background:
+                rgba(139,92,246,0.12);
+
+            color: var(--accent2);
+
+            font-size: 23px;
+
+            flex-shrink: 0;
+        }
+
+        .cert-info h3 {
+            font-size: 17px;
+
+            margin-bottom: 5px;
+        }
+
+        .cert-info p {
+            color: var(--muted);
+
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+           CONTACT
+        ===================================================== */
+
+        .contact-box {
+            text-align: center;
+
+            padding: 70px 30px;
+
+            border-radius: 25px;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    rgba(56,189,248,0.12),
+                    transparent 55%
+                ),
+                var(--card);
+
+            border: 1px solid var(--border);
+        }
+
+        .contact-box h2 {
+            font-family: "Space Grotesk", sans-serif;
+
+            font-size: 40px;
+
+            margin-bottom: 15px;
+        }
+
+        .contact-box > p {
+            color: var(--muted);
+
+            margin-bottom: 30px;
+        }
+
+
+        /* CONTACT DETAILS */
+
+        .contact-details {
+            display: flex;
+
+            justify-content: center;
+
+            gap: 20px;
+
+            flex-wrap: wrap;
+
+            margin: 30px 0;
+        }
+
+        .contact-item {
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            min-width: 300px;
+
+            padding: 17px 20px;
+
+            border-radius: 14px;
+
+            background:
+                rgba(255,255,255,0.04);
+
+            border:
+                1px solid var(--border);
+
+            transition: 0.3s;
+
+            text-align: left;
+        }
+
+        .contact-item i {
+            font-size: 24px;
+
+            color: var(--accent);
+        }
+
+        .contact-item div {
+            display: flex;
+
+            flex-direction: column;
+        }
+
+        .contact-item span {
+            font-size: 12px;
+
+            color: var(--muted);
+        }
+
+        .contact-item strong {
+            font-size: 14px;
+
+            color: white;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-4px);
+
+            border-color:
+                rgba(56,189,248,0.45);
+
+            box-shadow:
+                0 10px 30px
+                rgba(56,189,248,0.10);
+        }
+
+
+        /* SOCIAL ICONS */
+
+        .socials {
+            display: flex;
+
+            justify-content: center;
+
+            gap: 15px;
+
+            margin-top: 25px;
+        }
+
+        .social {
+            width: 45px;
+
+            height: 45px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 50%;
+
+            display: grid;
+
+            place-items: center;
+
+            color: var(--muted);
+
+            transition: 0.3s;
+        }
+
+        .social:hover {
+            color: var(--accent);
+
+            transform:
+                translateY(-4px);
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer {
+            text-align: center;
+
+            padding: 30px;
+
+            border-top:
+                1px solid var(--border);
+
+            color: var(--muted);
+
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE DESIGN
+        ===================================================== */
+
+        @media (max-width: 1000px) {
+
+            .hero .container {
+                gap: 40px;
+            }
+
+            .hero-image img {
+                width: 290px;
+                height: 290px;
+            }
+
+            .hero-image::before {
+                width: 330px;
+                height: 330px;
+            }
+
+            .skills-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 800px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero .container {
+                flex-direction: column-reverse;
+
+                text-align: center;
+            }
+
+            .hero-content {
+                max-width: 800px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-image img {
+                width: 250px;
+                height: 250px;
+            }
+
+            .hero-image::before {
+                width: 290px;
+                height: 290px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cert-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            section {
+                padding:
+                    75px 6%;
+            }
+
+            .hero h1 {
+                font-size: 50px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cert-card {
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+            .contact-box h2 {
+                font-size: 30px;
+            }
+
+            .contact-item {
+                min-width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVIGATION
+===================================================== -->
+
+<header>
+
+    <nav>
+
+        <div class="logo">
+            Jovin<span>Raj</span>
+        </div>
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="#home">Home</a>
+            </li>
+
+            <li>
+                <a href="#about">About</a>
+            </li>
+
+            <li>
+                <a href="#skills">Skills</a>
+            </li>
+
+            <li>
+                <a href="#projects">Projects</a>
+            </li>
+
+            <li>
+                <a href="#education">Education</a>
+            </li>
+
+            <li>
+                <a href="#certificates">Certificates</a>
+            </li>
+
+            <li>
+                <a href="#contact">Contact</a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero" id="home">
+
+    <div class="container">
+
+
+        <!-- LEFT SIDE -->
+
+        <div class="hero-content">
+
+            <div class="badge">
+                Available for Opportunities
+            </div>
+
+
+            <h1>
+
+                Hi, I'm
+
+                <br>
+
+                <span class="gradient-text">
+                    JovinRaj J
+                </span>
+
+            </h1>
+
+
+            <h2>
+                B.Tech Bioinformatics Student
+            </h2>
+
+
+            <p>
+
+                Exploring the intersection of
+
+                <strong>
+                    Bioinformatics,
+                    Artificial Intelligence,
+                    Machine Learning
+                    and Software Development.
+                </strong>
+
+                I enjoy transforming biological and
+                computational problems into practical
+                technology-driven solutions.
+
+            </p>
+
+
+            <div class="hero-buttons">
+
+
+                <!-- RESUME -->
+
+                <a href="res.pdf"
+                   class="btn btn-primary"
+                   download>
+
+                    <i class="fa-solid fa-file-arrow-down"></i>
+
+                    Download Resume
+
+                </a>
+
+
+                <!-- LINKEDIN -->
+
+                <a href="https://www.linkedin.com/in/jovin-raj-348465397/"
+                   target="_blank"
+                   class="btn btn-secondary">
+
+                    <i class="fa-brands fa-linkedin"></i>
+
+                    LinkedIn
+
+                </a>
+
+
+                <!-- PROJECTS -->
+
+                <a href="#projects"
+                   class="btn btn-secondary">
+
+                    <i class="fa-solid fa-code"></i>
+
+                    Explore Projects
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             RIGHT SIDE PROFILE PHOTO
+        ================================================== -->
+
+        <div class="hero-image">
+
+            <!-- YOUR UPLOADED PHOTO -->
+
+            <img src="profile.png"
+                 alt="JovinRaj J - B.Tech Bioinformatics">
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     ABOUT
+===================================================== -->
+
+<section id="about">
+
+    <div class="container">
+
+
+        <div class="section-label">
+            About Me
+        </div>
+
+
+        <h2 class="section-title">
+            Biology meets Technology.
+        </h2>
+
+
+        <p class="section-description">
+
+            A bioinformatics student developing
+            computational solutions across biology,
+            data science and software engineering.
+
+        </p>
+
+
+        <div class="about-grid">
+
+
+            <div class="about-text">
+
+                <p>
+
+                    I am <strong>JovinRaj J</strong>,
+                    a B.Tech Bioinformatics student
+                    at Tamil Nadu Agricultural University,
+                    Coimbatore.
+
+                </p>
+
+
+                <p>
+
+                    My interests include bioinformatics,
+                    machine learning, deep learning,
+                    data analysis, Python programming,
+                    Java development and web technologies.
+
+                </p>
+
+
+                <p>
+
+                    I enjoy building practical projects
+                    that combine biological knowledge
+                    with modern computational methods.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="info-card">
+
+
+                <div class="info-item">
+
+                    <i class="fa-solid fa-graduation-cap"></i>
+
+                    <div>
+
+                        <h4>
+                            Education
+                        </h4>
+
+                        <p>
+                            B.Tech Bioinformatics
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <i class="fa-solid fa-building-columns"></i>
+
+                    <div>
+
+                        <h4>
+                            University
+                        </h4>
+
+                        <p>
+                            Tamil Nadu Agricultural University
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    <div>
+
+                        <h4>
+                            Location
+                        </h4>
+
+                        <p>
+                            Coimbatore, Tamil Nadu
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <i class="fa-solid fa-laptop-code"></i>
+
+                    <div>
+
+                        <h4>
+                            Focus Areas
+                        </h4>
+
+                        <p>
+                            Bioinformatics • AI • ML • Development
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     SKILLS
+===================================================== -->
+
+<section id="skills">
+
+    <div class="container">
+
+
+        <div class="section-label">
+            Technical Skills
+        </div>
+
+
+        <h2 class="section-title">
+            My Technology Stack
+        </h2>
+
+
+        <p class="section-description">
+
+            Technologies and computational tools
+            I use to build analytical, biological
+            and software solutions.
+
+        </p>
+
+
+        <div class="skills-grid">
+
+
+            <div class="skill">
+
+                <i class="fa-brands fa-python"></i>
+
+                <h3>
+                    Python
+                </h3>
+
+                <p>
+                    Data Science, ML,
+                    Automation & Bioinformatics
+                </p>
+
+            </div>
+
+
+            <div class="skill">
+
+                <i class="fa-brands fa-java"></i>
+
+                <h3>
+                    Java
+                </h3>
+
+                <p>
+                    Application Development
+                    & Problem Solving
+                </p>
+
+            </div>
+
+
+            <div class="skill">
+
+                <i class="fa-solid fa-dna"></i>
+
+                <h3>
+                    Bioinformatics
+                </h3>
+
+                <p>
+                    Sequence Analysis,
+                    Genomics & Computational Biology
+                </p>
+
+            </div>
+
+
+            <div class="skill">
+
+                <i class="fa-solid fa-brain"></i>
+
+                <h3>
+                    Machine Learning
+                </h3>
+
+                <p>
+                    Classification,
+                    Prediction & Data Analysis
+                </p>
+
+            </div>
+
+
+            <div class="skill">
+
+                <i class="fa-solid fa-network-wired"></i>
+
+                <h3>
+                    Deep Learning
+                </h3>
+
+                <p>
+                    Neural Networks
+                    & AI Applications
+                </p>
+
+            </div>
+
+
+            <div class="skill">
+
+                <i class="fa-brands fa-html5"></i>
+
+                <h3>
+                    Web Development
+                </h3>
+
+                <p>
+                    HTML, CSS, JavaScript
+                    & Responsive Design
+                </p>
+
+            </div>
+
+
+            <div class="skill">
+
+                <i class="fa-solid fa-chart-line"></i>
+
+                <h3>
+                    Data Science
+                </h3>
+
+                <p>
+                    Pandas, NumPy,
+                    Matplotlib & Visualization
+                </p>
+
+            </div>
+
+
+            <div class="skill">
+
+                <i class="fa-brands fa-github"></i>
+
+                <h3>
+                    Git & GitHub
+                </h3>
+
+                <p>
+                    Version Control
+                    & Project Deployment
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PROJECTS
+===================================================== -->
+
+<section id="projects">
+
+    <div class="container">
+
+
+        <div class="section-label">
+            Selected Work
+        </div>
+
+
+        <h2 class="section-title">
+            Projects
+        </h2>
+
+
+        <p class="section-description">
+
+            Academic and software projects combining
+            programming, machine learning
+            and computational biology.
+
+        </p>
+
+
+        <div class="projects-grid">
+
+
+            <!-- PROJECT 1 -->
+
+            <div class="project-card">
+
+                <div class="project-number">
+                    PROJECT 01
+                </div>
+
+                <h3>
+                    Fraud Detection System
+                </h3>
+
+                <p>
+
+                    Developed a machine learning-based
+                    fraud detection system capable of
+                    identifying potentially fraudulent
+                    transactions using classification
+                    techniques.
+
+                </p>
+
+
+                <div class="tags">
+
+                    <span class="tag">
+                        Python
+                    </span>
+
+                    <span class="tag">
+                        Machine Learning
+                    </span>
+
+                    <span class="tag">
+                        Classification
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- PROJECT 2 -->
+
+            <div class="project-card">
+
+                <div class="project-number">
+                    PROJECT 02
+                </div>
+
+                <h3>
+                    Railway Reservation System
+                </h3>
+
+                <p>
+
+                    Designed a Python-based reservation
+                    application supporting ticket booking,
+                    seat management, passenger information
+                    and cancellation operations.
+
+                </p>
+
+
+                <div class="tags">
+
+                    <span class="tag">
+                        Python
+                    </span>
+
+                    <span class="tag">
+                        Application
+                    </span>
+
+                    <span class="tag">
+                        Database Logic
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- PROJECT 3 -->
+
+            <div class="project-card">
+
+                <div class="project-number">
+                    PROJECT 03
+                </div>
+
+                <h3>
+                    DNA Sequencing Analyzer
+                </h3>
+
+                <p>
+
+                    Built a Java application for analysing
+                    DNA sequences, identifying sequence
+                    patterns and exploring potential
+                    mutations using computational approaches.
+
+                </p>
+
+
+                <div class="tags">
+
+                    <span class="tag">
+                        Java
+                    </span>
+
+                    <span class="tag">
+                        DNA
+                    </span>
+
+                    <span class="tag">
+                        Bioinformatics
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     EDUCATION
+===================================================== -->
+
+<section id="education">
+
+    <div class="container">
+
+
+        <div class="section-label">
+            Academic Journey
+        </div>
+
+
+        <h2 class="section-title">
+            Education
+        </h2>
+
+
+        <div class="timeline">
+
+
+            <div class="timeline-item">
+
+                <span>
+                    B.Tech
+                </span>
+
+                <h3>
+                    B.Tech Bioinformatics
+                </h3>
+
+                <p>
+                    Tamil Nadu Agricultural University,
+                    Coimbatore
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CERTIFICATIONS
+===================================================== -->
+
+<section id="certificates">
+
+    <div class="container">
+
+
+        <div class="section-label">
+            Achievements
+        </div>
+
+
+        <h2 class="section-title">
+            Certifications
+        </h2>
+
+
+        <p class="section-description">
+
+            Professional learning and technical
+            certifications completed through
+            recognized platforms.
+
+        </p>
+
+
+        <div class="cert-grid">
+
+
+            <!-- CERTIFICATE 1 -->
+
+            <div class="cert-card">
+
+
+                <div class="cert-icon">
+
+                    <i class="fa-solid fa-brain"></i>
+
+                </div>
+
+
+                <div class="cert-info">
+
+                    <h3>
+                        Deep Learning Onramp
+                    </h3>
+
+                    <p>
+                        Issued by MATLAB
+                    </p>
+
+                </div>
+
+
+                <a href="certificate (2).pdf"
+                   target="_blank"
+                   class="btn btn-secondary">
+
+                    <i class="fa-solid fa-eye"></i>
+
+                    View
+
+                </a>
+
+
+            </div>
+
+
+
+            <!-- CERTIFICATE 2 -->
+
+            <div class="cert-card">
+
+
+                <div class="cert-icon">
+
+                    <i class="fa-solid fa-chart-simple"></i>
+
+                </div>
+
+
+                <div class="cert-info">
+
+                    <h3>
+                        MATLAB Onramp
+                    </h3>
+
+                    <p>
+                        Issued by MathWorks
+                    </p>
+
+                </div>
+
+
+                <a href="certificate (3).pdf"
+                   target="_blank"
+                   class="btn btn-secondary">
+
+                    <i class="fa-solid fa-eye"></i>
+
+                    View
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CONTACT
+===================================================== -->
+
+<section id="contact">
+
+    <div class="container">
+
+
+        <div class="contact-box">
+
+
+            <div class="section-label">
+                Get In Touch
+            </div>
+
+
+            <h2>
+
+                Let's Build Something
+
+                <span class="gradient-text">
+                    Interesting.
+                </span>
+
+            </h2>
+
+
+            <p>
+
+                Interested in bioinformatics,
+                AI, machine learning or software
+                development? Let's connect.
+
+            </p>
+
+
+
+            <!-- CONTACT DETAILS -->
+
+            <div class="contact-details">
+
+
+                <!-- EMAIL -->
+
+                <a href="mailto:rajjovin26@gmail.com"
+                   class="contact-item">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <div>
+
+                        <span>
+                            Email
+                        </span>
+
+                        <strong>
+                            rajjovin26@gmail.com
+                        </strong>
+
+                    </div>
+
+                </a>
+
+
+
+                <!-- LINKEDIN -->
+
+                <a href="https://www.linkedin.com/in/jovin-raj-348465397/"
+                   target="_blank"
+                   class="contact-item">
+
+                    <i class="fa-brands fa-linkedin"></i>
+
+                    <div>
+
+                        <span>
+                            LinkedIn
+                        </span>
+
+                        <strong>
+                            JovinRaj J
+                        </strong>
+
+                    </div>
+
+                </a>
+
+
+            </div>
+
+
+
+            <!-- EMAIL BUTTON -->
+
+            <a href="mailto:rajjovin26@gmail.com"
+               class="btn btn-primary">
+
+                <i class="fa-solid fa-paper-plane"></i>
+
+                Send Me an Email
+
+            </a>
+
+
+
+            <!-- SOCIAL MEDIA -->
+
+            <div class="socials">
+
+
+                <a class="social"
+                   href="https://www.linkedin.com/in/jovin-raj-348465397/"
+                   target="_blank">
+
+                    <i class="fa-brands fa-linkedin"></i>
+
+                </a>
+
+
+                <a class="social"
+                   href="https://github.com/"
+                   target="_blank">
+
+                    <i class="fa-brands fa-github"></i>
+
+                </a>
+
+
+                <a class="social"
+                   href="mailto:rajjovin26@gmail.com">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                </a>
+               <!-- PHONE -->
+
+               <a href="tel:+919363696738"
+               class="contact-item">
+
+               <i class="fa-solid fa-phone"></i>
+
+              <div>
+
+              <span>
+              Contact
+              </span>
+
+              <strong>
+              +91 9363696738
+              </strong>
+
+              </div>
+
+              </a>
+
+
+              </div>
+
+
+              </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <p>
+
+        © 2026 JovinRaj J.
+
+        Built with HTML & CSS.
+
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>
